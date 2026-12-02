@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: hotel-booking
+  datasource:
+    url: jdbc:mysql://db84548.databaseasp.net:3306/db84548?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: db84548
+    password: Ey3?p8#KS+t9
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        type:
+          preferred_uuid_jdbc_type: CHAR
+        dialect: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: "p7Nz16u8hKPKtYQvca85AAjXmcstlhWKS5YbsefZT2Mc"
+  expiration-ms: 3600000
+  refresh-expiration-ms: 604800000
+
+booking:
+  hold-minutes: 15
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
