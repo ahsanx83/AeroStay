@@ -1,0 +1,18 @@
+# The deployable site is the React + Vite app in /frontend.
+# The Java/Spring Boot API in /backend is hosted separately and is not built here.
+[build]
+  base = "frontend"
+  # Install from the lockfile first so the build never runs without
+  # node_modules (vite is a devDependency).
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The app uses client-side routing (BrowserRouter), so deep links such as
+# /search or /tickets/:reference must fall back to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
